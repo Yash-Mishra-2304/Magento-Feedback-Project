@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="EMP2407399_ProductFeedback::css/feedback.css" />
+    </head>
+    <body>
+        <!-- Remove Magento's default reviews form -->
+        <referenceBlock name="reviews.tab" remove="true"/>
+        <referenceBlock name="product.review.form" remove="true"/>
+
+        <!-- Injecting custom feedback form and recent feedbacks container -->
+        <referenceContainer name="content">
+            <block class="EMP2407399\ProductFeedback\Block\Form"
+                   name="product.feedback.form"
+                   template="EMP2407399_ProductFeedback::form.phtml"
+                   after="-"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,18 @@
+<!--@subject Thank You for submitting feedback for {{var product_name}}@-->
+<p>Hi {{var customer_name}},</p>
+
+<p>Thank you for submitting your feedback on <strong>{{var product_name}}</strong>!</p>
+
+<p><strong>Your Feedback:</strong></p>
+<ul>
+    <li>Rating: {{var rating}} / 5</li>
+    <li>Comment: {{var comment}}</li>
+    {{if image_url}}
+    <li>Image: <br/><img src="{{var image_url}}" alt="Feedback Image" width="200"/></li>
+    {{/if}}
+</ul>
+
+<p>You can view your feedback and other reviews on the product page here:</p>
+<p><a href="{{var product_url}}">{{var product_url}}</a></p>
+
+<p>Best regards,<br/>The Store Owner</p>

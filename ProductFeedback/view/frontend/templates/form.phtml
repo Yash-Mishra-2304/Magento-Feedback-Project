@@ -1,0 +1,94 @@
+<div class="product-feedback-wrapper" data-bind="scope: 'feedbackForm'">
+    <?php if ($block->isLoggedIn()): ?>
+        <!-- KnockoutJS Feedback Form for Logged-In Users -->
+        <div class="product-feedback-form">
+            <h2>Leave Your Feedback</h2>
+            <label for="rating">Rating</label>
+            <select id="rating" data-bind="value: rating" required>
+                <option value="">-- Select Rating --</option>
+                <option value="1">1 - Poor</option>
+                <option value="2">2 - Fair</option>
+                <option value="3">3 - Good</option>
+                <option value="4">4 - Very Good</option>
+                <option value="5">5 - Excellent</option>
+            </select>
+
+            <label for="comment">Comment</label>
+            <textarea
+                id="comment"
+                rows="5"
+                data-bind="value: comment, valueUpdate: 'input'"
+                required>
+            </textarea>
+            <!-- Reflect character length of the comment in real time -->
+            <div class="comment-live-status">
+                <span data-bind="text: 'Comment length: ' + commentLength() + '/50'"></span>
+                <span data-bind="visible: commentValid" style="color: green; margin-left: 10px;">✓ Comment is valid</span>
+                <span data-bind="visible: !commentValid()" style="color: red; margin-left: 10px;">✗ Keep typing...</span>
+            </div>
+            <!-- Error message for comment validation -->
+            <div class="comment-error" data-bind="visible: commentError">
+                <span style="color: red;">Comment must be at least 50 characters long.</span>
+            </div>
+        
+            <label for="image">Upload Image (optional)</label>
+            <input type="file" id="image" accept="image/*" data-bind="event: { change: onFileChange }" />
+            <!-- Show error if image is not the correct size-->
+            <div class="image-error" data-bind="visible: imageSizeError">
+                <span style="color: red;" data-bind="text: imageSizeError"></span>
+            </div>
+
+            <button type="button" data-bind="click: submitFeedback, enable: isFormValid">Submit Feedback</button>
+
+            <div class="feedback-success" data-bind="visible: feedbackSubmitted">
+                <span style="color: green;">✓ Thank you! Your feedback has been submitted.</span>
+            </div>
+        </div>
+    <?php else: ?>
+        <!-- Notice for Guests -->
+        <div class="feedback-login-notice">
+            <p>Please <a href="<?php echo $block->getLoginUrl(); ?>">login</a> to leave feedback.</p>
+        </div>
+    <?php endif; ?>
+
+    <!-- Feedback List (Shared for Logged-In and Guest Users) -->
+    <div class="submitted-feedbacks" data-bind="visible: feedbackList().length > 0">
+        <h3>Recent Feedbacks</h3>
+        <!-- Pagination controls -->
+        <div class="feedback-pagination" data-bind="if: totalPages() > 1">
+            <button type="button" data-bind="click: prevPage, enable: canShowPrevious">‹ Prev</button>
+            <span data-bind="text: 'Page ' + currentPage() + ' of ' + totalPages()"></span>
+            <button type="button" data-bind="click: nextPage, enable: canShowNext">Next ›</button>
+        </div>
+
+        <div data-bind="foreach: feedbackList">
+            <div class="feedback-entry" style="margin-bottom: 20px;">
+                <strong data-bind="text: rating + ' ★'"></strong>
+                <p data-bind="text: comment"></p>
+                <!-- ko if: image -->
+                <img data-bind="attr: { src: image, alt: 'Feedback Image' }" style="max-width: 150px;" />
+                <!-- /ko -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- KnockoutJS Component Initialization with Config -->
+<script type="text/x-magento-init">
+{
+    ".product-feedback-wrapper": {
+        "Magento_Ui/js/core/app": {
+            "components": {
+                "feedbackForm": {
+                    "component": "EMP2407399_ProductFeedback/js/feedback-form",
+                    "config": {
+                        "submitUrl": "<?= $block->getUrl('productfeedback/form/submit') ?>",
+                        "loadUrl": "<?= $block->getUrl('productfeedback/form/load') ?>",
+                        "productId": <?= (int) $block->getProduct()->getId() ?>
+                    }
+                }
+            }
+        }
+    }
+}
+</script>

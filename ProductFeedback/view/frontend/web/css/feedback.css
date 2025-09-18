@@ -1,0 +1,119 @@
+/* General container styling */
+.product-feedback-wrapper {
+    clear: both;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+/* Feedback form styling */
+.product-feedback-form {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fdfdfd;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    max-width: 600px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Headline */
+.product-feedback-form h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Form elements */
+.product-feedback-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.product-feedback-form textarea,
+.product-feedback-form input[type="file"],
+.product-feedback-form select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Submit button */
+.product-feedback-form button[type="button"] { /* CORRECTED */
+    background-color: #007bdb;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.product-feedback-form button[type="button"]:hover { /* CORRECTED */
+    background-color: #005fa3;
+}
+
+/* Error/notice message */
+.feedback-login-notice {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 14px;
+    background: #f4f4f4;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    max-width: 400px;
+    line-height: 1.4;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Link in the login notice */
+.feedback-login-notice a {
+    color: #007bdb;
+    text-decoration: underline;
+}
+
+/* Style the feedback list container */
+.submitted-feedbacks {
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 1px solid #ccc;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+}
+
+/* Individual feedback entry */
+.submitted-feedbacks .feedback-entry {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+/* Rating text styling */
+.submitted-feedbacks .feedback-entry strong {
+    font-size: 16px;
+    color: #f39c12; 
+}
+
+/* Feedback image styling */
+.submitted-feedbacks .feedback-entry img {
+    margin-top: 10px;
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/*Real time comment status*/
+.comment-live-status {
+    margin: 5px 0 10px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+.comment-live-status span {
+    margin-right: 5px;
+}

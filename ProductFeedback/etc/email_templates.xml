@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+
+    <template id="product_feedback_thank_you"
+              label="Product Feedback Thank You Email"
+              file="feedback_thank_you.html"
+              type="html"
+              module="EMP2407399_ProductFeedback"
+              area="frontend"/>
+</config>
